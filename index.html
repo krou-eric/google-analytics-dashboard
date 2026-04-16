@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mon Dashboard Analytics Pro</title>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div id="loader-bar"></div>
+
+    <div class="app-container">
+        
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h2><i class="fas fa-chart-pie"></i> Analytics</h2>
+            </div>
+
+            <nav class="controls-vertical">
+                <p class="menu-label">Période</p>
+                <button onclick="updateData('2023')">
+                    <i class="fas fa-calendar"></i> Année 2023
+                </button>
+                <button onclick="updateData('2024')">
+                    <i class="fas fa-calendar-check"></i> Année 2024
+                </button>
+                
+                <p class="menu-label">Actions</p>
+                <button onclick="exportToPDF()">
+                    <i class="fas fa-file-pdf"></i> Export PDF
+                </button>
+                <button id="themeToggle">
+                    <i class="fas fa-moon"></i> Changer Thème
+                </button>
+            </nav>
+
+            <div class="kpi-vertical">
+                <p class="menu-label">Indicateurs Clés</p>
+                
+                <div class="kpi-card">
+                    <i class="fas fa-users"></i>
+                    <div class="kpi-info">
+                        <span class="kpi-value">0</span>
+                        <span class="kpi-label">Utilisateurs</span>
+                    </div>
+                </div>
+
+                <div class="kpi-card">
+                    <i class="fas fa-repeat"></i>
+                    <div class="kpi-info">
+                        <span class="kpi-value">0</span>
+                        <span class="kpi-label">Sessions</span>
+                    </div>
+                </div>
+
+                <div class="kpi-card">
+                    <i class="fas fa-chart-line"></i>
+                    <div class="kpi-info">
+                        <span class="kpi-value">0</span>
+                        <span class="kpi-label">Engagement</span>
+                    </div>
+                </div>
+
+                <div class="kpi-card">
+                    <i class="fas fa-bullseye"></i>
+                    <div class="kpi-info">
+                        <span class="kpi-value">0</span>
+                        <span class="kpi-label">Conversions</span>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            
+            <header class="main-header">
+                <div class="search-bar">
+    <i class="fas fa-search"></i>
+    <input type="text" id="dashboardSearch" placeholder="Rechercher un graphique...">
+</div>
+                <div class="user-profile">
+                    <span>Admin</span>
+                    <img src="https://ui-avatars.com/api/?name=Admin&background=6366f1&color=fff" alt="Avatar">
+                </div>
+            </header>
+
+            <div class="dashboard-grid">
+                
+                <div class="card wide">
+                    <h3><i class="fas fa-users" style="color:var(--primary)"></i> Évolution utilisateurs / sessions</h3>
+                    <div class="chart-container">
+                        <canvas id="mainChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3><i class="fas fa-file-alt" style="color:#10b981"></i> Pages les plus consultées</h3>
+                    <div class="chart-container">
+                        <canvas id="barChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3><i class="fas fa-tags" style="color:#fbbf24"></i> Cathégories</h3>
+                    <div class="chart-container">
+                        <canvas id="donutChart"></canvas>
+                    </div>
+                </div>
+
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
